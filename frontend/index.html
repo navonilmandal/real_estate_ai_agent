@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northstar Homes AI Sales Agent — Northstar One</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar / Info Panel -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">⭐</div>
+        <div>
+          <h2>Northstar Homes</h2>
+          <span class="sub-brand">AI Sales Agent • Sector 79, Gurugram</span>
+        </div>
+      </div>
+
+      <div class="lead-card">
+        <div class="card-header">
+          <h3>Live Lead Intelligence</h3>
+          <span class="status-dot online"></span>
+        </div>
+        <div class="card-body">
+          <div class="info-row"><span class="label">Lead ID:</span> <span id="lead-id-val" class="val badge">NS-L-INITIALIZING</span></div>
+          <div class="info-row"><span class="label">Session:</span> <span id="session-id-val" class="val text-truncate">--</span></div>
+          <div class="info-row"><span class="label">Preferred Config:</span> <span id="config-val" class="val">Not set</span></div>
+          <div class="info-row"><span class="label">Budget:</span> <span id="budget-val" class="val">Not set</span></div>
+          <div class="info-row"><span class="label">Site Visit:</span> <span id="site-visit-val" class="val badge-none">None</span></div>
+          <div class="info-row"><span class="label">Human Escalation:</span> <span id="human-val" class="val">No</span></div>
+        </div>
+        <button id="btn-refresh-lead" class="btn-secondary">Sync Lead Status</button>
+      </div>
+
+      <div class="quick-scenarios">
+        <h3>Quick Test Scenarios</h3>
+        <div class="scenario-list">
+          <button class="chip" data-prompt="3 BHK kitne ka hai?">1. RAG Query (3 BHK Price)</button>
+          <button class="chip" data-prompt="Mujhe 3 BHK chahiye aur budget 2 crore hai.">2. Multi-info Intent</button>
+          <button class="chip" data-prompt="Saturday ko 11 baje site visit book karo. Phone: 9876543210, Email: rahul@gmail.com">3. Site Visit Booking</button>
+          <button class="chip" data-prompt="Mujhe sales agent se baat karni hai. Phone: 9876543210">4. Human Escalation</button>
+          <button class="chip" data-prompt="Swimming pool hai property me?">5. Anti-Hallucination Check</button>
+          <button class="chip" data-prompt="Price bahut zyada hai, koi discount hai kya?">6. Objection Handling</button>
+          <button class="chip" data-prompt="Don't contact me again.">7. Opt-Out Request</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-new-chat" class="btn-outline">Reset Conversation</button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Window -->
+    <main class="chat-wrapper">
+      <header class="chat-header">
+        <div class="header-left">
+          <h1>Northstar One — Sales Assistant</h1>
+          <p>Instant answers on pricing, availability, floor plans, and site visits (English / Hindi / Hinglish)</p>
+        </div>
+        <div class="header-right">
+          <span class="project-pill">Northstar One</span>
+        </div>
+      </header>
+
+      <div id="chat-box" class="chat-messages">
+        <div class="message agent-message">
+          <div class="avatar">🤖</div>
+          <div class="bubble">
+            <p>Namaste! I am the <strong>Northstar Homes AI Sales Agent</strong>.</p>
+            <p>How can I assist you today with <strong>Northstar One (Sector 79, Gurugram)</strong>? Feel free to ask in English, Hindi, or Hinglish!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="typing-indicator" id="typing-indicator" style="display: none;">
+        <span></span><span></span><span></span> <i>Northstar Sales Agent is searching & analyzing...</i>
+      </div>
+
+      <div class="chat-input-container">
+        <form id="chat-form">
+          <input 
+            type="text" 
+            id="user-input" 
+            placeholder="Ask about 2 BHK / 3 BHK price, floor plans, book a site visit, or request a callback..." 
+            autocomplete="off"
+          />
+          <button type="submit" id="btn-send">
+            <span>Send</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

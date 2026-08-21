@@ -10,7 +10,7 @@ def search_knowledge_base(query: str) -> str:
     Use this tool whenever the customer asks a question about the project.
     Query can be in English, Hindi, or Hinglish.
     """
-    results = search_kb_func(query=query, top_k=4)
+    results = search_kb_func(query=query, top_k=2)
     if not results:
         return json.dumps({"status": "empty", "message": "No relevant knowledge found."})
 

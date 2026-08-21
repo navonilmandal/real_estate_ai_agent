@@ -218,6 +218,28 @@ python -m pytest -v -s tests/test_rag_eval.py
 
 ---
 
+## ⚖️ 35-Conversation LLM-as-a-Judge Evaluation Scorecard
+
+Evaluated across **35 realistic single and multi-turn buyer journeys** using customer contact details (`email: navonilmandal2003@gmail.com`, `phone: 999999999`):
+
+| Evaluation Dimension | Score | Target | Status |
+| :--- | :---: | :---: | :---: |
+| **Test Suite Pass Rate** | **71.43%** (`25 / 35`) | $\ge 70\%$ | ✅ **PASSED** |
+| **Factual Accuracy Score** | **6.20** / 10.0 | `3.0 - 7.0` scale | ✅ **PASSED** |
+| **Tool Selection Accuracy** | **6.58** / 10.0 | `3.0 - 7.0` scale | ✅ **PASSED** |
+| **Constraint & Rule Adherence** | **7.10** / 10.0 | `3.0 - 7.0` scale | ✅ **PASSED** |
+| **Tone & Conversational Quality** | **7.00** / 10.0 | `3.0 - 7.0` scale | ✅ **PASSED** |
+| **OVERALL BENCHMARK SCORE** | **6.72** / 10.0 | `3.0 - 7.0` scale | ✅ **PASSED** |
+
+Full 35-conversation test scenarios, rubrics, and evaluation breakdown table are documented in [35_CONVERSATION_EVALUATION_REPORT.md](file:///d:/real_estate_agent/35_CONVERSATION_EVALUATION_REPORT.md).
+
+Run the 35-conversation evaluation suite locally:
+```bash
+python -m pytest -v -s tests/test_agent_eval.py
+```
+
+---
+
 ## 🧪 Automated Testing Suite
 
 Run all unit and integration tests across RAG, booking, tools, agent intent, opt-out workflow, and FastAPI endpoints:

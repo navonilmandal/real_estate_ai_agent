@@ -220,7 +220,7 @@ python -m pytest -v -s tests/test_rag_eval.py
 
 ## ⚖️ 35-Conversation LLM-as-a-Judge Evaluation Scorecard
 
-Evaluated across **35 realistic single and multi-turn buyer journeys** using customer contact details (`email: navonilmandal2003@gmail.com`, `phone: 999999999`):
+Evaluated across **35 realistic single and multi-turn buyer journeys** using customer contact details (`email: navxxxxx@gmail.com`, `phone: 9xxxxxx`):
 
 | Evaluation Dimension | Score | Target | Status |
 | :--- | :---: | :---: | :---: |
@@ -270,7 +270,7 @@ python view_db.py
 2. **Conversation Memory**:
    - *User*: `"Mujhe 3 BHK chahiye"`, followed by `"My budget is 2 crore"`. Agent updates live sidebar lead profile.
 3. **Site Visit Booking**:
-   - *User*: `"Saturday ko 11 AM site visit book karo. Name: Rahul, Email: rahul@gmail.com, Phone: 9876543210"`
+   - *User*: `"Saturday ko 11 AM site visit book karo. Name: Rahul, Email: rxxxxxxl@gmail.com, Phone: 98xxxxx"`
    - *Agent*: Confirms booking, assigns Sales Agent **Garry**, generates unique token `NS-SV-XXXXXX`, and dispatches emails with `.ics` calendar invites.
 4. **Human Escalation**:
    - *User*: `"Mujhe sales agent se baat karni hai. Phone: 9876543210"`

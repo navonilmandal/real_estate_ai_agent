@@ -1254,12 +1254,6 @@ collect genuine outcomes. Do not bypass the gate.
 7.  Do not promote an ML candidate without documented validation and
     approval.
 
-## 31. License
-
-No license terms are asserted here. Add a `LICENSE` file and update this
-section before distributing the project or accepting external
-contributions under an open-source license.
-
 ------------------------------------------------------------------------
 
 ## References

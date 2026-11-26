@@ -3,101 +3,938 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Northstar Homes AI Sales Agent — Northstar One</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Northstar Homes — Real Estate Advisory &amp; Sales</title>
+  <link rel="stylesheet" href="style.css?v=3.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="app-container">
-    <!-- Sidebar / Info Panel -->
-    <aside class="sidebar">
+    
+    <!-- Left Navigation & Lead Overview Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <!-- Brand Header -->
       <div class="brand">
-        <div class="logo-icon">⭐</div>
-        <div>
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
           <h2>Northstar Homes</h2>
-          <span class="sub-brand">AI Sales Agent • Sector 79, Gurugram</span>
+          <span class="sub-brand">Real Estate Advisory • Gurugram</span>
         </div>
       </div>
 
-      <div class="lead-card">
-        <div class="card-header">
-          <h3>Live Lead Intelligence</h3>
-          <span class="status-dot online"></span>
-        </div>
-        <div class="card-body">
-          <div class="info-row"><span class="label">Lead ID:</span> <span id="lead-id-val" class="val badge">NS-L-INITIALIZING</span></div>
-          <div class="info-row"><span class="label">Session:</span> <span id="session-id-val" class="val text-truncate">--</span></div>
-          <div class="info-row"><span class="label">Preferred Config:</span> <span id="config-val" class="val">Not set</span></div>
-          <div class="info-row"><span class="label">Budget:</span> <span id="budget-val" class="val">Not set</span></div>
-          <div class="info-row"><span class="label">Site Visit:</span> <span id="site-visit-val" class="val badge-none">None</span></div>
-          <div class="info-row"><span class="label">Human Escalation:</span> <span id="human-val" class="val">No</span></div>
-        </div>
-        <button id="btn-refresh-lead" class="btn-secondary">Sync Lead Status</button>
-      </div>
+      <!-- Navigation Links -->
+      <nav class="nav-switch" aria-label="Main Navigation">
+        <button id="btn-nav-chat" class="nav-btn active" title="Sales Assistant">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Sales Assistant</span>
+        </button>
+        <button id="btn-nav-admin" class="nav-btn" title="Team & Scheduling Dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Team &amp; Scheduling</span>
+        </button>
+      </nav>
 
-      <div class="quick-scenarios">
-        <h3>Quick Test Scenarios</h3>
+      <!-- Compact Lead Information Section -->
+      <section class="lead-panel" id="sidebar-lead-card" aria-label="Customer Overview">
+        <div class="lead-panel-header">
+          <div class="panel-title-wrap">
+            <span class="status-dot online" title="Live Session Active"></span>
+            <h3>Lead Overview</h3>
+          </div>
+          <button id="btn-refresh-lead" class="btn-icon-subtle" title="Refresh lead details" aria-label="Sync Lead Details">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lead-details-list">
+          <div class="detail-item">
+            <span class="detail-label">Lead Reference</span>
+            <span id="lead-id-val" class="detail-val tag-code">NS-L-INITIALIZING</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Customer Email</span>
+            <div class="email-row-action">
+              <span id="email-val" class="detail-val text-truncate" title="Unset">Not provided</span>
+              <button type="button" id="btn-trigger-email" class="btn-text-action">+ Add</button>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Session ID</span>
+            <span id="session-id-val" class="detail-val text-truncate text-muted">--</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Configuration</span>
+            <span id="config-val" class="detail-val">Not set</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Budget</span>
+            <span id="budget-val" class="detail-val">Not set</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Site Visit</span>
+            <span id="site-visit-val" class="badge-status badge-neutral">None</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Human Callback</span>
+            <span id="human-val" class="detail-val">No</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Developer Quick Scenarios (Clean Collapsible Accordion) -->
+      <details class="dev-scenarios-collapse" id="sidebar-scenarios">
+        <summary class="dev-summary">
+          <span class="summary-text">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            Developer Test Scenarios
+          </span>
+          <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
         <div class="scenario-list">
           <button class="chip" data-prompt="3 BHK kitne ka hai?">1. RAG Query (3 BHK Price)</button>
           <button class="chip" data-prompt="Mujhe 3 BHK chahiye aur budget 2 crore hai.">2. Multi-info Intent</button>
-          <button class="chip" data-prompt="Saturday ko 11 baje site visit book karo. Phone: 9876543210, Email: rahul@gmail.com">3. Site Visit Booking</button>
+          <button class="chip" data-prompt="Saturday ko 11 baje site visit book karo. Phone: 9876543210, Email: rahul@gmail.com, Name: Rahul">3. Site Visit Booking</button>
           <button class="chip" data-prompt="Mujhe sales agent se baat karni hai. Phone: 9876543210">4. Human Escalation</button>
           <button class="chip" data-prompt="Swimming pool hai property me?">5. Anti-Hallucination Check</button>
           <button class="chip" data-prompt="Price bahut zyada hai, koi discount hai kya?">6. Objection Handling</button>
           <button class="chip" data-prompt="Don't contact me again.">7. Opt-Out Request</button>
         </div>
-      </div>
+      </details>
 
+      <!-- Sidebar Footer -->
       <div class="sidebar-footer">
-        <button id="btn-new-chat" class="btn-outline">Reset Conversation</button>
+        <button id="btn-new-chat" class="btn-ghost-full">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 2v6h6M21.5 22v-6h-6"></path>
+            <path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.2"></path>
+          </svg>
+          <span>Reset Session</span>
+        </button>
       </div>
     </aside>
 
-    <!-- Main Chat Window -->
-    <main class="chat-wrapper">
+    <!-- Main Consultation / Chat Interface -->
+    <main class="chat-wrapper" id="chat-view">
       <header class="chat-header">
         <div class="header-left">
-          <h1>Northstar One — Sales Assistant</h1>
-          <p>Instant answers on pricing, availability, floor plans, and site visits (English / Hindi / Hinglish)</p>
+          <div class="header-title-wrap">
+            <span class="project-tag">Northstar One</span>
+            <h1>Sales Assistant</h1>
+          </div>
+          <p class="header-sub">Property guidance, verified availability, and site visit scheduling • Sector 79, Gurugram</p>
         </div>
         <div class="header-right">
-          <span class="project-pill">Northstar One</span>
+          <button id="btn-open-booking" class="btn-primary-compact">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Book a Visit</span>
+          </button>
+          <button id="btn-header-admin" class="btn-ghost-compact">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Team &amp; Scheduling</span>
+          </button>
         </div>
       </header>
 
-      <div id="chat-box" class="chat-messages">
+      <!-- Message History Container -->
+      <div id="chat-box" class="chat-messages" role="log" aria-live="polite">
         <div class="message agent-message">
-          <div class="avatar">🤖</div>
+          <div class="avatar avatar-brand" aria-hidden="true">
+            <span class="brand-monogram">N</span>
+          </div>
           <div class="bubble">
-            <p>Namaste! I am the <strong>Northstar Homes AI Sales Agent</strong>.</p>
-            <p>How can I assist you today with <strong>Northstar One (Sector 79, Gurugram)</strong>? Feel free to ask in English, Hindi, or Hinglish!</p>
+            <p>Welcome to <strong>Northstar Homes</strong>. I am your property sales assistant for <strong>Northstar One</strong> in Sector 79, Gurugram.</p>
+            <p>Feel free to inquire about unit configurations, current pricing, floor layouts, or schedule a personalized on-site visit. How may I assist you today?</p>
           </div>
         </div>
       </div>
 
+      <!-- Real Estate Advisor Typing Indicator -->
       <div class="typing-indicator" id="typing-indicator" style="display: none;">
-        <span></span><span></span><span></span> <i>Northstar Sales Agent is searching & analyzing...</i>
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="typing-text">Northstar Sales Advisory is reviewing records...</span>
       </div>
 
+      <!-- Chat Input Area with Integrated Voice & Send Controls -->
       <div class="chat-input-container">
-        <form id="chat-form">
+        <!-- Voice Status Banner -->
+        <div class="voice-status-bar" id="voice-status-bar" style="display: none;">
+          <div class="voice-status-content">
+            <span class="voice-status-dot" id="voice-status-dot"></span>
+            <span class="voice-status-text" id="voice-status-text">Listening...</span>
+            <div class="voice-wave-anim" id="voice-wave-anim">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="voice-status-actions">
+            <button type="button" id="btn-cancel-voice" class="btn-xs btn-outline">✕ Cancel</button>
+            <button type="button" id="btn-stop-audio" class="btn-xs btn-secondary" style="display: none;">⏹ Stop Audio</button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form" novalidate>
+          <!-- Microphone Button -->
+          <button type="button" id="btn-mic" class="btn-mic" title="Click to speak (English / Hindi / Hinglish)" aria-label="Microphone Voice Input">
+            <svg id="mic-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
+
+          <!-- Input Text Area -->
           <input 
             type="text" 
             id="user-input" 
-            placeholder="Ask about 2 BHK / 3 BHK price, floor plans, book a site visit, or request a callback..." 
+            placeholder="Ask about properties, pricing, floor plans or schedule a visit..." 
             autocomplete="off"
+            aria-label="Message Northstar Sales Assistant"
           />
-          <button type="submit" id="btn-send">
+
+          <!-- Send Button -->
+          <button type="submit" id="btn-send" class="btn-send" aria-label="Send Message" title="Send message">
             <span>Send</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
           </button>
         </form>
       </div>
     </main>
+
+    <!-- Admin: Team & Scheduling Management View -->
+    <main class="admin-wrapper" id="admin-view" style="display: none;">
+      <header class="admin-header">
+        <div class="header-left">
+          <h1>Team &amp; Scheduling Management</h1>
+          <p>Multi-Worker Sales Scheduling Engine • 10 Active Executives • 09:00 - 19:00 IST</p>
+        </div>
+        <div class="header-right admin-actions">
+          <span class="admin-user-pill" id="admin-user-badge">🔒 Signed In: admin</span>
+          <button id="btn-admin-logout" class="btn-xs btn-outline">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- Admin Sub Tabs -->
+      <nav class="admin-subnav" aria-label="Scheduling Navigation">
+        <button class="subnav-btn active" data-subtab="overview">📊 Team Overview</button>
+        <button class="subnav-btn" data-subtab="workers">👥 Executives (10)</button>
+        <button class="subnav-btn" data-subtab="calendar">🗓️ Team Calendar</button>
+        <button class="subnav-btn" data-subtab="leaves">🏖️ Leave Management</button>
+        <button class="subnav-btn" data-subtab="bookings">🎟️ Booking Management</button>
+        <button class="subnav-btn" data-subtab="analytics">📈 Workload Analytics</button>
+        <button class="subnav-btn" data-subtab="lead-intelligence">🧠 Lead Intelligence</button>
+      </nav>
+
+      <div class="admin-content">
+        <!-- 1. Team Overview Tab -->
+        <section class="admin-tab-pane active" id="pane-overview">
+          <div class="overview-grid">
+            <div class="stat-card">
+              <div class="stat-icon">👥</div>
+              <div class="stat-info">
+                <h4>Total Executives</h4>
+                <div class="stat-num" id="stat-total-workers">10</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon text-success">🟢</div>
+              <div class="stat-info">
+                <h4>Active &amp; Ready</h4>
+                <div class="stat-num text-success" id="stat-active-workers">10</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon text-warning">🏖️</div>
+              <div class="stat-info">
+                <h4>On Leave Today</h4>
+                <div class="stat-num text-warning" id="stat-on-leave">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon text-accent">🎟️</div>
+              <div class="stat-info">
+                <h4>Total Bookings</h4>
+                <div class="stat-num" id="stat-total-bookings">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-top: 16px;">
+            <div class="panel-header">
+              <h3>System Business Rules &amp; SLA Status</h3>
+            </div>
+            <ul class="rule-checklist">
+              <li>✓ <strong>Operating Window:</strong> 09:00 AM to 07:00 PM IST (Asia/Kolkata).</li>
+              <li>✓ <strong>Slot Duration:</strong> Exactly 60 minutes per appointment. Fixed start times 09:00 to 18:00.</li>
+              <li>✓ <strong>Capacity:</strong> 10 Sales Executives with automatic least-loaded round-robin dispatch.</li>
+              <li>✓ <strong>Email Verification:</strong> Verified customer confirmations with `.ics` invitations and sales team alerts.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 2. Workers Tab -->
+        <section class="admin-tab-pane" id="pane-workers">
+          <div class="pane-toolbar">
+            <div class="filter-group">
+              <label for="filter-worker-status">Status:</label>
+              <select id="filter-worker-status" class="input-ctrl-sm">
+                <option value="all">All Statuses</option>
+                <option value="active">Active Only</option>
+                <option value="inactive">Inactive Only</option>
+              </select>
+            </div>
+            <button id="btn-open-add-worker" class="btn-primary-compact">+ Add Sales Executive</button>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Executive Name</th>
+                  <th>Company Email</th>
+                  <th>Contact Phone</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-workers">
+                <tr><td colspan="6" class="text-center text-muted">Loading team roster...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Calendar Tab -->
+        <section class="admin-tab-pane" id="pane-calendar">
+          <div class="pane-toolbar">
+            <div class="filter-group">
+              <label for="cal-filter-date">Select Date:</label>
+              <input type="date" id="cal-filter-date" class="input-ctrl-sm">
+              <button id="btn-load-cal-schedule" class="btn-secondary-sm">View Schedule</button>
+            </div>
+          </div>
+          <div class="calendar-timeline" id="calendar-timeline">
+            <!-- Rendered hourly schedule -->
+          </div>
+        </section>
+
+        <!-- 4. Leaves Tab -->
+        <section class="admin-tab-pane" id="pane-leaves">
+          <div class="pane-toolbar">
+            <button id="btn-open-add-leave" class="btn-primary-compact">+ Request Time Off</button>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Executive</th>
+                  <th>Period</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-leaves">
+                <tr><td colspan="6" class="text-center text-muted">Loading leave records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Bookings Tab -->
+        <section class="admin-tab-pane" id="pane-bookings">
+          <div class="pane-toolbar">
+            <div class="filter-group">
+              <input type="text" id="search-bookings" placeholder="Search by name, token or phone..." class="input-ctrl-sm" style="min-width: 240px;">
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Token &amp; ID</th>
+                  <th>Customer</th>
+                  <th>Appointment</th>
+                  <th>Executive</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-bookings">
+                <tr><td colspan="6" class="text-center text-muted">Loading bookings...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Workload Analytics Tab -->
+        <section class="admin-tab-pane" id="pane-analytics">
+          <div class="pane-toolbar">
+            <button id="btn-refresh-analytics" class="btn-secondary-sm">Refresh Metrics</button>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Executive</th>
+                  <th>Status</th>
+                  <th>Total Bookings</th>
+                  <th>Upcoming</th>
+                  <th>Completed</th>
+                  <th>Cancelled</th>
+                  <th>Workload Share</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-workload">
+                <tr><td colspan="7" class="text-center text-muted">Loading metrics...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Lead Conversion Intelligence Tab (Stage 3 Prototype) -->
+        <section class="admin-tab-pane" id="pane-lead-intelligence" aria-label="Lead Conversion Intelligence">
+          <div class="li-header-block">
+            <div class="li-header-top">
+              <div>
+                <h2 class="li-title">Lead Intelligence</h2>
+                <p class="li-subtitle">Experimental lead propensity insights powered by machine learning.</p>
+              </div>
+              <button id="btn-refresh-lead-intel" type="button" class="btn-secondary-sm">Refresh Panel</button>
+            </div>
+            <div class="li-disclaimer-banner" id="li-prototype-banner" role="note">
+              <strong>Prototype Notice:</strong> Experimental prototype score based on a cross-domain model trained on synthetic automotive CRM data. Not validated for real-estate sales prediction.
+            </div>
+          </div>
+
+          <div class="pane-toolbar li-toolbar">
+            <div class="filter-group li-filters-wrap">
+              <input
+                type="search"
+                id="li-search-input"
+                class="input-ctrl-sm"
+                placeholder="Search by lead name or NS-L reference..."
+                aria-label="Search leads by name or reference"
+                style="min-width: 240px;"
+              />
+              <select id="li-status-filter" class="input-ctrl-sm" aria-label="Filter by prediction availability">
+                <option value="all">All Leads</option>
+                <option value="available">Prediction Available</option>
+                <option value="unavailable">Prediction Not Available</option>
+                <option value="followup">Needs Follow-up</option>
+              </select>
+              <select id="li-sort-by" class="input-ctrl-sm" aria-label="Sort lead predictions">
+                <option value="updated_desc">Most Recently Updated</option>
+                <option value="score_desc">Highest Prototype Score</option>
+                <option value="score_asc">Lowest Prototype Score</option>
+                <option value="updated_asc">Oldest Updated</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="li-list-alert" class="alert-banner alert-error" style="display: none; margin-bottom: 12px;"></div>
+
+          <div class="table-container">
+            <table class="data-table" id="table-lead-intelligence">
+              <thead>
+                <tr>
+                  <th>Lead</th>
+                  <th>Lead Status &amp; Follow-up</th>
+                  <th>Assigned Executive</th>
+                  <th>Prototype Lead Propensity Score</th>
+                  <th>Prediction Status &amp; Version</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-lead-intelligence">
+                <tr><td colspan="6" class="text-center text-muted">Open Lead Intelligence to load predictions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="li-pagination" id="li-pagination">
+            <span id="li-pagination-info" class="li-pagination-info">Showing 0 of 0 leads</span>
+            <div class="li-pagination-actions">
+              <button type="button" id="btn-li-prev" class="btn-secondary-sm" disabled>Previous</button>
+              <button type="button" id="btn-li-next" class="btn-secondary-sm" disabled>Next</button>
+            </div>
+          </div>
+
+          <!-- Model Information & Automotive CRM Evaluation Metrics -->
+          <div class="panel-card li-model-card" id="li-model-info-card">
+            <div class="li-model-header">
+              <div>
+                <h3>Model Information</h3>
+                <p class="li-model-sub">Evaluation results on the automotive CRM test dataset.</p>
+              </div>
+              <span id="li-model-avail-badge" class="badge-tag badge-neutral">Checking status...</span>
+            </div>
+
+            <div id="li-model-unavailable-msg" class="alert-banner alert-error" style="display: none; margin-bottom: 12px;"></div>
+
+            <div class="li-model-meta-grid" id="li-model-meta-grid">
+              <div class="li-meta-item">
+                <span class="li-meta-lbl">Active Model Version</span>
+                <strong id="li-model-version" class="li-meta-val">--</strong>
+              </div>
+              <div class="li-meta-item">
+                <span class="li-meta-lbl">Training Dataset</span>
+                <strong id="li-model-dataset" class="li-meta-val">--</strong>
+              </div>
+              <div class="li-meta-item">
+                <span class="li-meta-lbl">Compatible Features</span>
+                <strong id="li-model-coverage" class="li-meta-val">--</strong>
+              </div>
+              <div class="li-meta-item">
+                <span class="li-meta-lbl">Runtime Predictions / Errors</span>
+                <strong id="li-model-pred-count" class="li-meta-val">--</strong>
+              </div>
+            </div>
+
+            <div class="li-metrics-grid" id="li-metrics-grid">
+              <div class="li-metric-box"><span>Test ROC-AUC</span><strong id="li-metric-roc">--</strong></div>
+              <div class="li-metric-box"><span>Test PR-AUC</span><strong id="li-metric-pr">--</strong></div>
+              <div class="li-metric-box"><span>Precision</span><strong id="li-metric-prec">--</strong></div>
+              <div class="li-metric-box"><span>Recall</span><strong id="li-metric-rec">--</strong></div>
+              <div class="li-metric-box"><span>F1 Score</span><strong id="li-metric-f1">--</strong></div>
+              <div class="li-metric-box"><span>Brier Score</span><strong id="li-metric-brier">--</strong></div>
+            </div>
+
+            <p class="li-model-footnote">
+              The current model is a prototype baseline. Real-estate-specific historical conversion data is required before its scores can be treated as reliable sales predictions.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
   </div>
 
-  <script src="app.js"></script>
+  <!-- =========================================================================
+       MODALS & DIALOGS
+       ========================================================================= -->
+
+  <!-- 1. Dedicated Customer Email Capture Modal -->
+  <div class="modal-overlay" id="modal-email-dialog" style="display: none;">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <div>
+          <h3>Customer Email Address</h3>
+          <p class="modal-sub">Receive booking confirmations, calendar invites, and property brochures.</p>
+        </div>
+        <button class="modal-close" id="btn-close-email-dialog" aria-label="Close">&times;</button>
+      </div>
+      <form id="form-customer-email" novalidate>
+        <div class="form-group">
+          <label for="customer-email-input">Email Address <span class="req">*</span></label>
+          <input 
+            type="email" 
+            id="customer-email-input" 
+            class="input-ctrl" 
+            placeholder="name@example.com" 
+            autocomplete="email"
+            required
+          />
+          <div id="email-feedback" class="feedback-msg" style="display: none; margin-top: 6px;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-email-dialog">Cancel</button>
+          <button type="submit" id="btn-submit-email" class="btn-primary-compact">Save Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Customer Site Visit Booking Modal -->
+  <div class="modal-overlay" id="modal-booking" style="display: none;">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>Schedule a Consultation &amp; Site Visit</h3>
+          <p class="modal-sub">Northstar One Experience Centre • Sector 79, Gurugram</p>
+        </div>
+        <button class="modal-close" id="btn-close-booking" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Main Booking Form View -->
+      <form id="form-site-visit" novalidate>
+        <div class="booking-grid">
+          <!-- Left Column: Customer Details -->
+          <div class="booking-col">
+            <h4 class="section-title">1. Customer Information</h4>
+            <div class="form-group">
+              <label for="book-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="book-name" class="input-ctrl" placeholder="e.g. Rahul Sharma" required>
+              <span class="field-error" id="err-book-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="book-email">Email Address <span class="req">*</span></label>
+              <input type="email" id="book-email" class="input-ctrl" placeholder="name@example.com" autocomplete="email" required>
+              <span class="field-error" id="err-book-email"></span>
+            </div>
+            <div class="form-group">
+              <label for="book-phone">Contact Phone Number <span class="req">*</span></label>
+              <input type="tel" id="book-phone" class="input-ctrl" placeholder="10-digit mobile number" maxlength="10" required>
+              <span class="field-error" id="err-book-phone"></span>
+            </div>
+            <div class="form-group">
+              <label for="book-config">Interested Configuration</label>
+              <select id="book-config" class="input-ctrl">
+                <option value="3 BHK">3 BHK Luxury Residence (₹2.95 Cr onwards)</option>
+                <option value="2 BHK">2 BHK Premium Residence (₹1.75 Cr onwards)</option>
+                <option value="4 BHK">4 BHK Penthouse / Presidential</option>
+                <option value="General">Open to Recommendations</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="book-notes">Additional Notes / Requests (Optional)</label>
+              <textarea id="book-notes" class="input-ctrl" rows="2" placeholder="Floor preference, family requirements, or specific questions..."></textarea>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Calendar & Time Slots -->
+          <div class="booking-col">
+            <h4 class="section-title">2. Select Date (Asia/Kolkata) <span class="req">*</span></h4>
+            
+            <!-- Calendar Picker -->
+            <div class="calendar-card" id="booking-calendar">
+              <div class="calendar-header">
+                <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Previous Month">&lsaquo;</button>
+                <span id="cal-month-year" class="cal-title">Month Year</span>
+                <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Next Month">&rsaquo;</button>
+              </div>
+              <div class="calendar-weekdays">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="calendar-days" id="cal-days">
+                <!-- Dynamically rendered day cells -->
+              </div>
+              <div class="calendar-footer">
+                <div class="selected-date-pill">
+                  <span class="lbl-dim">Date:</span>
+                  <strong id="cal-selected-display">None</strong>
+                </div>
+                <button type="button" id="btn-clear-date" class="btn-xs btn-outline" style="display: none;">✕ Clear</button>
+              </div>
+            </div>
+            <input type="hidden" id="book-date" name="visit_date">
+            <span class="field-error" id="err-book-date"></span>
+
+            <!-- Dedicated Time Slot Selector -->
+            <h4 class="section-title" style="margin-top: 14px;">3. Select 60-Minute Slot <span class="req">*</span></h4>
+            <div class="slots-container" id="slots-container">
+              <div class="slots-placeholder">Please select a date on the calendar above to view available executive slots.</div>
+            </div>
+            <input type="hidden" id="book-time" name="visit_time">
+            <span class="field-error" id="err-book-time"></span>
+          </div>
+        </div>
+
+        <div id="booking-form-alert" class="alert-banner alert-error" style="display: none; margin-top: 16px;"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-booking">Cancel</button>
+          <button type="submit" class="btn-primary-compact" id="btn-submit-booking">
+            <span>Confirm Site Visit</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Booking Success Card View -->
+      <div id="booking-success-view" class="booking-success-view" style="display: none;">
+        <div class="success-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3>Site Visit Confirmed</h3>
+        <p class="success-desc">Your appointment has been registered with our scheduling engine.</p>
+        
+        <div class="success-details-card">
+          <div class="detail-row">
+            <span class="lbl">Booking Token:</span>
+            <strong class="val token-val" id="succ-token">NS-TK-XXXXXX</strong>
+          </div>
+          <div class="detail-row">
+            <span class="lbl">Booking ID:</span>
+            <span class="val font-mono" id="succ-id">NS-SV-XXXXXX</span>
+          </div>
+          <div class="detail-row">
+            <span class="lbl">Date &amp; Time:</span>
+            <span class="val" id="succ-datetime">YYYY-MM-DD at HH:MM</span>
+          </div>
+          <div class="detail-row">
+            <span class="lbl">Assigned Executive:</span>
+            <span class="val highlight-agent" id="succ-agent">Sales Executive</span>
+          </div>
+          <div class="detail-row">
+            <span class="lbl">Location:</span>
+            <span class="val">Northstar One, Sector 79, Gurugram</span>
+          </div>
+          <div class="detail-row">
+            <span class="lbl">Confirmation:</span>
+            <span class="val" id="succ-email-status">Confirmation &amp; .ics invite dispatched</span>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="justify-content: center; margin-top: 20px; border-top: none;">
+          <button type="button" class="btn-primary-compact" id="btn-done-booking" style="min-width: 130px;">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Admin Login Modal -->
+  <div class="modal-overlay" id="modal-login" style="display: none;">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <div>
+          <h3>Team Management Access</h3>
+          <p class="modal-sub">Restricted to authorized sales management personnel.</p>
+        </div>
+        <button class="modal-close" id="btn-close-login">&times;</button>
+      </div>
+      <form id="form-login">
+        <div id="login-error" class="alert-banner alert-error" style="display: none;"></div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" required class="input-ctrl" placeholder="admin">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" required class="input-ctrl" placeholder="••••••••">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-login">Cancel</button>
+          <button type="submit" class="btn-primary-compact">Authenticate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Add/Edit Worker Modal -->
+  <div class="modal-overlay" id="modal-worker" style="display: none;">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <h3 id="modal-worker-title">Add Sales Executive</h3>
+        <button class="modal-close" id="btn-close-worker">&times;</button>
+      </div>
+      <form id="form-worker">
+        <input type="hidden" id="worker-edit-id">
+        <div class="form-group">
+          <label>Executive Full Name</label>
+          <input type="text" id="worker-name" required class="input-ctrl" placeholder="e.g. Garry">
+        </div>
+        <div class="form-group">
+          <label>Company Email</label>
+          <input type="email" id="worker-email" required class="input-ctrl" placeholder="e.g. garry.demo@northstarhomes.internal">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" id="worker-phone" required class="input-ctrl" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="worker-active" checked> Active &amp; Available for Bookings
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-worker">Cancel</button>
+          <button type="submit" class="btn-primary-compact">Save Executive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Time Off / Leave Modal -->
+  <div class="modal-overlay" id="modal-leave" style="display: none;">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <h3>Request Time Off</h3>
+        <button class="modal-close" id="btn-close-leave">&times;</button>
+      </div>
+      <form id="form-leave">
+        <div class="form-group">
+          <label>Select Executive</label>
+          <select id="leave-worker-id" required class="input-ctrl"></select>
+        </div>
+        <div class="form-group">
+          <label>Start Date &amp; Time</label>
+          <input type="datetime-local" id="leave-start" required class="input-ctrl">
+        </div>
+        <div class="form-group">
+          <label>End Date &amp; Time</label>
+          <input type="datetime-local" id="leave-end" required class="input-ctrl">
+        </div>
+        <div class="form-group">
+          <label>Reason</label>
+          <input type="text" id="leave-reason" placeholder="e.g. Annual Leave / Training" class="input-ctrl">
+        </div>
+        <div class="form-group">
+          <label>Initial Status</label>
+          <select id="leave-status" class="input-ctrl">
+            <option value="approved">Approved</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-leave">Cancel</button>
+          <button type="submit" class="btn-primary-compact">Submit Leave</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Reassign Booking Modal -->
+  <div class="modal-overlay" id="modal-reassign" style="display: none;">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <h3>Reassign Site Visit</h3>
+        <button class="modal-close" id="btn-close-reassign">&times;</button>
+      </div>
+      <form id="form-reassign">
+        <input type="hidden" id="reassign-booking-id">
+        <p id="reassign-booking-desc" style="margin-bottom: 12px; font-size: 13px; color: var(--text-muted);"></p>
+        <div class="form-group">
+          <label>Select New Executive</label>
+          <select id="reassign-worker-id" class="input-ctrl">
+            <option value="">Auto-Assign (Least Loaded)</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-reassign">Cancel</button>
+          <button type="submit" class="btn-primary-compact">Confirm Reassign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Lead Intelligence Explainability & History Modal -->
+  <div class="modal-overlay" id="modal-lead-intelligence" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="li-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="li-modal-title">Lead Propensity Details</h3>
+          <p class="modal-sub" id="li-modal-subtitle">Experimental Prototype Lead Propensity Score &amp; SHAP Explanation</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-li-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="li-modal-body">
+        <!-- A. Prediction Overview -->
+        <section class="li-modal-section" aria-label="Prediction Overview">
+          <div class="li-overview-bar">
+            <div>
+              <span class="li-meta-lbl">Prototype Lead Propensity Score</span>
+              <div class="li-modal-score-row">
+                <strong id="li-modal-score" class="li-modal-score-num">--</strong>
+                <span id="li-modal-tier" class="li-tier-pill" style="display: none;"></span>
+              </div>
+            </div>
+            <div class="li-overview-meta">
+              <div><span class="li-meta-lbl">Model Version:</span> <code id="li-modal-version">--</code></div>
+              <div><span class="li-meta-lbl">Updated:</span> <span id="li-modal-timestamp">--</span></div>
+              <div><span class="li-meta-lbl">Source / Status:</span> <span id="li-modal-source">--</span></div>
+            </div>
+            <button type="button" id="btn-li-modal-refresh" class="btn-secondary-sm">Refresh Score</button>
+          </div>
+          <p class="li-inline-disclaimer">
+            Experimental prototype score based on a cross-domain model trained on synthetic automotive CRM data. Not validated for real-estate sales prediction.
+          </p>
+        </section>
+
+        <!-- B. Key Influencing Factors (SHAP) -->
+        <section class="li-modal-section" aria-label="Key Influencing Factors">
+          <div class="li-section-head">
+            <h4>Key Influencing Factors (SHAP)</h4>
+            <span id="li-cross-domain-badge" class="badge-tag badge-pending" style="display: none;">Limited cross-domain explanation — interpret with caution.</span>
+          </div>
+          <div id="li-shap-status" class="li-status-note">Loading explanation...</div>
+          <div class="li-shap-grid" id="li-shap-columns" style="display: none;">
+            <div class="li-shap-col">
+              <h5 class="li-shap-col-title li-pos-title">Positive Contributors</h5>
+              <div id="li-shap-positive" class="li-shap-list"></div>
+            </div>
+            <div class="li-shap-col">
+              <h5 class="li-shap-col-title li-neg-title">Negative Contributors</h5>
+              <div id="li-shap-negative" class="li-shap-list"></div>
+            </div>
+          </div>
+          <p class="li-inline-disclaimer" style="margin-top: 8px;">
+            These factors describe how the current model produced its experimental score. They indicate model associations, not causation or verified real-estate buying intent.
+          </p>
+        </section>
+
+        <!-- C. Prediction History -->
+        <section class="li-modal-section" aria-label="Prediction History">
+          <div class="li-section-head">
+            <h4>Prediction History</h4>
+            <span class="li-meta-lbl">Comparing prior scores does not imply causal purchase likelihood changes.</span>
+          </div>
+          <div id="li-history-status" class="li-status-note" style="display: none;"></div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Prototype Score</th>
+                  <th>Timestamp</th>
+                  <th>Model Version</th>
+                  <th>Source &amp; Status</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-li-history">
+                <tr><td colspan="4" class="text-center text-muted">Loading prediction history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="lead_intelligence.js?v=3.5"></script>
+  <script src="app.js?v=3.5"></script>
 </body>
 </html>

@@ -1,12 +1,49 @@
+# Environment & sensitive secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Virtual environments & Python caches
 .venv/
+venv/
+env/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Databases & backups
 *.db
+*.db.*
+*.sqlite
 *.sqlite3
+*.backup
+*.bak
+
+# Vector store, logs & temporary files
 qdrant_db/
 logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# OS & IDE files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ML datasets, trained model binaries, and generated plots
+data/raw/
+data/processed/
+models/
+reports/ml/*.png
+reports/ml/real_estate/*.png

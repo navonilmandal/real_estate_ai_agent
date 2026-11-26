@@ -26,6 +26,12 @@ def get_db():
 def init_db():
     import app.db.models  # noqa: F401
     Base.metadata.create_all(bind=engine)
+    try:
+        from app.db.migrate import migrate_db
+        migrate_db()
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning(f"Database migration note: {e}")
 
 
 # Auto-create tables on module load

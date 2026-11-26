@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional, List, Dict, Any
 from pydantic import BaseModel
 
 
@@ -15,6 +15,14 @@ class BookingCreateRequest(BaseModel):
 class BookingResponse(BaseModel):
     success: bool
     booking_id: Optional[str] = None
+    booking_token: Optional[str] = None
     visit_date: Optional[str] = None
     visit_time: Optional[str] = None
+    start_time: Optional[str] = None
+    end_time: Optional[str] = None
+    assigned_agent: Optional[str] = None
     reason: Optional[str] = None
+    message: Optional[str] = None
+    email_dispatched: Optional[bool] = None
+    email_error: Optional[str] = None
+    alternative_slots: Optional[List[Dict[str, Any]]] = None

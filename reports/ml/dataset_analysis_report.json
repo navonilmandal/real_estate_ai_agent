@@ -1,0 +1,375 @@
+{
+  "status": "valid",
+  "dataset_name": "Quillon Auto Group CRM (Lead.parquet)",
+  "overview": {
+    "row_count": 500000,
+    "column_count": 32,
+    "duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "target_column": "IsConverted",
+    "target_dtype": "bool",
+    "target_distribution": {
+      "False": 309993,
+      "True": 190007
+    },
+    "positive_rate": 0.380014,
+    "columns": {
+      "Id": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 500000
+      },
+      "FirstName": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 690
+      },
+      "LastName": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1000
+      },
+      "Email": {
+        "dtype": "str",
+        "null_count": 31511,
+        "null_pct": 6.3,
+        "nunique": 413837
+      },
+      "MobilePhone": {
+        "dtype": "str",
+        "null_count": 39219,
+        "null_pct": 7.84,
+        "nunique": 414474
+      },
+      "City": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 48
+      },
+      "State": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 10
+      },
+      "PostalCode": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 384
+      },
+      "LeadSource": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 11
+      },
+      "Status": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 4
+      },
+      "Rating": {
+        "dtype": "str",
+        "null_count": 362572,
+        "null_pct": 72.51,
+        "nunique": 3
+      },
+      "OwnerId": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 585
+      },
+      "Showroom__c": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 12
+      },
+      "Vehicle_Interest__c": {
+        "dtype": "str",
+        "null_count": 132877,
+        "null_pct": 26.58,
+        "nunique": 22
+      },
+      "Condition_Interest__c": {
+        "dtype": "str",
+        "null_count": 66518,
+        "null_pct": 13.3,
+        "nunique": 3
+      },
+      "Purchase_Timeline__c": {
+        "dtype": "str",
+        "null_count": 174613,
+        "null_pct": 34.92,
+        "nunique": 4
+      },
+      "Budget_Range__c": {
+        "dtype": "str",
+        "null_count": 224563,
+        "null_pct": 44.91,
+        "nunique": 5
+      },
+      "Trade_In__c": {
+        "dtype": "str",
+        "null_count": 174989,
+        "null_pct": 35.0,
+        "nunique": 2
+      },
+      "Payment_Preference__c": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 4
+      },
+      "Prequalified__c": {
+        "dtype": "bool",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 2
+      },
+      "Preferred_Contact_Method__c": {
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 3
+      },
+      "Distance_Miles__c": {
+        "dtype": "float64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 1280
+      },
+      "IsConverted": {
+        "dtype": "bool",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 2
+      },
+      "ConvertedDate": {
+        "dtype": "object",
+        "null_count": 309993,
+        "null_pct": 62.0,
+        "nunique": 1359
+      },
+      "ConvertedAccountId": {
+        "dtype": "str",
+        "null_count": 309993,
+        "null_pct": 62.0,
+        "nunique": 181084
+      },
+      "ConvertedContactId": {
+        "dtype": "str",
+        "null_count": 309993,
+        "null_pct": 62.0,
+        "nunique": 181084
+      },
+      "ConvertedOpportunityId": {
+        "dtype": "str",
+        "null_count": 309993,
+        "null_pct": 62.0,
+        "nunique": 190007
+      },
+      "HasOptedOutOfEmail": {
+        "dtype": "bool",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 2
+      },
+      "Lost_Reason__c": {
+        "dtype": "str",
+        "null_count": 197269,
+        "null_pct": 39.45,
+        "nunique": 7
+      },
+      "CreatedDate": {
+        "dtype": "datetime64[us, UTC]",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 498344
+      },
+      "LastModifiedDate": {
+        "dtype": "datetime64[us, UTC]",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "nunique": 495927
+      },
+      "LastActivityDate": {
+        "dtype": "object",
+        "null_count": 5477,
+        "null_pct": 1.1,
+        "nunique": 1359
+      }
+    }
+  },
+  "temporal_analysis": {
+    "available": true,
+    "min_created_date": "2023-01-01 06:18:35+00:00",
+    "max_created_date": "2026-10-01 03:58:59+00:00",
+    "invalid_created_dates": 0,
+    "total_open_or_working_leads": 7262,
+    "matured_window_end": "2026-08-01",
+    "matured_cohort_rows": 465937,
+    "matured_cohort_open_leads": 0,
+    "right_censored_tail_rows": 34063,
+    "right_censored_tail_open_leads": 7262,
+    "monthly_recent_tail": [
+      {
+        "month": "2026-01",
+        "rows": 10113,
+        "conversion_rate": 0.3836,
+        "open_leads": 0
+      },
+      {
+        "month": "2026-02",
+        "rows": 11233,
+        "conversion_rate": 0.3843,
+        "open_leads": 0
+      },
+      {
+        "month": "2026-03",
+        "rows": 16856,
+        "conversion_rate": 0.3796,
+        "open_leads": 0
+      },
+      {
+        "month": "2026-04",
+        "rows": 12120,
+        "conversion_rate": 0.384,
+        "open_leads": 0
+      },
+      {
+        "month": "2026-05",
+        "rows": 15540,
+        "conversion_rate": 0.3959,
+        "open_leads": 0
+      },
+      {
+        "month": "2026-06",
+        "rows": 12785,
+        "conversion_rate": 0.3826,
+        "open_leads": 0
+      },
+      {
+        "month": "2026-07",
+        "rows": 13914,
+        "conversion_rate": 0.3752,
+        "open_leads": 0
+      },
+      {
+        "month": "2026-08",
+        "rows": 15043,
+        "conversion_rate": 0.3778,
+        "open_leads": 438
+      },
+      {
+        "month": "2026-09",
+        "rows": 18732,
+        "conversion_rate": 0.3422,
+        "open_leads": 6593
+      },
+      {
+        "month": "2026-10",
+        "rows": 288,
+        "conversion_rate": 0.0382,
+        "open_leads": 231
+      }
+    ]
+  },
+  "leakage_audit": {
+    "allowlist_count": 17,
+    "excluded_count": 14,
+    "overlap_detected": [],
+    "empirical_leakage_checks": {
+      "Status": {
+        "Closed - Converted": {
+          "count": 190007,
+          "conversion_rate": 1.0
+        },
+        "Closed - Not Converted": {
+          "count": 302731,
+          "conversion_rate": 0.0
+        },
+        "Open - Not Contacted": {
+          "count": 187,
+          "conversion_rate": 0.0
+        },
+        "Working - Contacted": {
+          "count": 7075,
+          "conversion_rate": 0.0
+        }
+      },
+      "Lost_Reason__c": {
+        "non_null_count": 302731,
+        "conversion_rate_when_populated": 0.0
+      },
+      "OwnerId": {
+        "total_owners": 585,
+        "owners_with_100pct_conversion": 411,
+        "owners_with_0pct_conversion": 174,
+        "owners_with_mixed_outcomes": 0
+      },
+      "LastModifiedDate": {
+        "median_days_since_created_converted": 1.762,
+        "median_days_since_created_not_converted": 14.758
+      },
+      "LastActivityDate": {
+        "null_count_converted": 0,
+        "null_count_not_converted": 5477,
+        "median_days_since_created_converted": 0.931,
+        "median_days_since_created_not_converted": 9.14
+      }
+    }
+  },
+  "anomalies": {
+    "negative_distance_rows": 0,
+    "distance_gt_150_miles": 55,
+    "distance_summary": {
+      "min": 0.3,
+      "median": 9.1,
+      "mean": 12.37,
+      "max": 200.0
+    }
+  },
+  "allowed_raw_features": [
+    "LeadSource",
+    "Rating",
+    "City",
+    "State",
+    "PostalCode",
+    "Showroom__c",
+    "Vehicle_Interest__c",
+    "Condition_Interest__c",
+    "Purchase_Timeline__c",
+    "Budget_Range__c",
+    "Trade_In__c",
+    "Payment_Preference__c",
+    "Prequalified__c",
+    "Preferred_Contact_Method__c",
+    "Distance_Miles__c",
+    "HasOptedOutOfEmail",
+    "CreatedDate"
+  ],
+  "excluded_features": {
+    "Id": "Unique CRM record identifier; zero predictive generalization.",
+    "FirstName": "Personally Identifiable Information (PII); excluded by policy.",
+    "LastName": "Personally Identifiable Information (PII); excluded by policy.",
+    "Email": "Personal contact PII; excluded by policy.",
+    "MobilePhone": "Personal contact PII; excluded by policy.",
+    "ConvertedDate": "Post-outcome field; populated exclusively when IsConverted is True.",
+    "ConvertedAccountId": "Post-outcome CRM foreign key; populated only after conversion.",
+    "ConvertedContactId": "Post-outcome CRM foreign key; populated only after conversion.",
+    "ConvertedOpportunityId": "Post-outcome CRM foreign key; populated only after conversion.",
+    "Status": "Post-outcome workflow state; 'Closed - Converted' maps 1:1 to IsConverted=True.",
+    "Lost_Reason__c": "Post-outcome disposition; populated exclusively when IsConverted=False.",
+    "LastModifiedDate": "Post-creation lifecycle timestamp; updated at close/conversion (median 1.76d converted vs 14.76d lost).",
+    "LastActivityDate": "Post-creation outreach timestamp; reflects outcome timing and is null only on non-converted leads.",
+    "OwnerId": "Deterministic CRM workflow leakage; 411 owners have 100% conversion and 174 owners have 0% conversion."
+  }
+}

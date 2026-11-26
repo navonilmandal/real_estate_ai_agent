@@ -1,0 +1,528 @@
+{
+  "model_version": "v_20261126_134059",
+  "split_strategy": "Chronological CreatedDate split (train < 2026-01-01, val < 2026-05-01, test < 2026-08-01)",
+  "calibration_method": "isotonic",
+  "splits": {
+    "train": {
+      "rows": 373376,
+      "positive_rate": 0.381361,
+      "min_date": "2023-01-01 06:18:35+00:00",
+      "max_date": "2025-12-31 23:59:59+00:00"
+    },
+    "val": {
+      "rows": 50322,
+      "positive_rate": 0.382497,
+      "min_date": "2026-01-01 00:01:30+00:00",
+      "max_date": "2026-04-30 23:56:37+00:00"
+    },
+    "test": {
+      "rows": 42239,
+      "positive_rate": 0.385047,
+      "min_date": "2026-05-01 00:05:52+00:00",
+      "max_date": "2026-07-31 23:54:45+00:00"
+    }
+  },
+  "baseline_val": {
+    "sample_count": 50322,
+    "positive_count": 19248,
+    "positive_rate": 0.382497,
+    "predicted_positive_rate": 0.254819,
+    "threshold": 0.5,
+    "accuracy": 0.784885,
+    "precision": 0.828433,
+    "recall": 0.551901,
+    "f1_score": 0.662468,
+    "roc_auc": 0.837068,
+    "pr_auc": 0.814906,
+    "log_loss": 0.444279,
+    "brier_score": 0.147186,
+    "expected_calibration_error": 0.006492,
+    "confusion_matrix": [
+      [
+        28874,
+        2200
+      ],
+      [
+        8625,
+        10623
+      ]
+    ],
+    "classification_report": {
+      "NotConverted": {
+        "precision": 0.7699938665031067,
+        "recall": 0.929201261504795,
+        "f1-score": 0.842139034313797,
+        "support": 31074.0
+      },
+      "Converted": {
+        "precision": 0.828433283942915,
+        "recall": 0.5519014962593516,
+        "f1-score": 0.6624676499017804,
+        "support": 19248.0
+      },
+      "accuracy": 0.7848853384205715,
+      "macro avg": {
+        "precision": 0.799213575223011,
+        "recall": 0.7405513788820732,
+        "f1-score": 0.7523033421077887,
+        "support": 50322.0
+      },
+      "weighted avg": {
+        "precision": 0.7923467520577634,
+        "recall": 0.7848853384205715,
+        "f1-score": 0.773415318897826,
+        "support": 50322.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\nNotConverted       0.77      0.93      0.84     31074\n   Converted       0.83      0.55      0.66     19248\n\n    accuracy                           0.78     50322\n   macro avg       0.80      0.74      0.75     50322\nweighted avg       0.79      0.78      0.77     50322\n",
+    "calibration_bins": {
+      "mean_predicted_prob": [
+        0.0677,
+        0.1518,
+        0.2434,
+        0.3502,
+        0.4449,
+        0.5562,
+        0.648,
+        0.7319,
+        0.8177,
+        0.9998
+      ],
+      "fraction_of_positives": [
+        0.0595,
+        0.1504,
+        0.2468,
+        0.3673,
+        0.4691,
+        0.5597,
+        0.6386,
+        0.7187,
+        0.8125,
+        1.0
+      ]
+    }
+  },
+  "baseline_test": {
+    "sample_count": 42239,
+    "positive_count": 16264,
+    "positive_rate": 0.385047,
+    "predicted_positive_rate": 0.258268,
+    "threshold": 0.5,
+    "accuracy": 0.786382,
+    "precision": 0.831882,
+    "recall": 0.557981,
+    "f1_score": 0.667942,
+    "roc_auc": 0.83992,
+    "pr_auc": 0.818736,
+    "log_loss": 0.442535,
+    "brier_score": 0.146635,
+    "expected_calibration_error": 0.007246,
+    "confusion_matrix": [
+      [
+        24141,
+        1834
+      ],
+      [
+        7189,
+        9075
+      ]
+    ],
+    "classification_report": {
+      "NotConverted": {
+        "precision": 0.770539419087137,
+        "recall": 0.9293936477382099,
+        "f1-score": 0.8425442806037867,
+        "support": 25975.0
+      },
+      "Converted": {
+        "precision": 0.8318819323494362,
+        "recall": 0.5579808165272996,
+        "f1-score": 0.6679424428660803,
+        "support": 16264.0
+      },
+      "accuracy": 0.7863822533677407,
+      "macro avg": {
+        "precision": 0.8012106757182866,
+        "recall": 0.7436872321327548,
+        "f1-score": 0.7552433617349334,
+        "support": 42239.0
+      },
+      "weighted avg": {
+        "precision": 0.7941591694528662,
+        "recall": 0.7863822533677407,
+        "f1-score": 0.7753143677515398,
+        "support": 42239.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\nNotConverted       0.77      0.93      0.84     25975\n   Converted       0.83      0.56      0.67     16264\n\n    accuracy                           0.79     42239\n   macro avg       0.80      0.74      0.76     42239\nweighted avg       0.79      0.79      0.78     42239\n",
+    "calibration_bins": {
+      "mean_predicted_prob": [
+        0.068,
+        0.1518,
+        0.2435,
+        0.3504,
+        0.4443,
+        0.5548,
+        0.6489,
+        0.7304,
+        0.8169,
+        0.9998
+      ],
+      "fraction_of_positives": [
+        0.0544,
+        0.1495,
+        0.2512,
+        0.3679,
+        0.4545,
+        0.5604,
+        0.6509,
+        0.7629,
+        0.64,
+        1.0
+      ]
+    }
+  },
+  "tuned_raw_val": {
+    "sample_count": 50322,
+    "positive_count": 19248,
+    "positive_rate": 0.382497,
+    "predicted_positive_rate": 0.256866,
+    "threshold": 0.5,
+    "accuracy": 0.785144,
+    "precision": 0.826319,
+    "recall": 0.554915,
+    "f1_score": 0.663952,
+    "roc_auc": 0.837566,
+    "pr_auc": 0.815182,
+    "log_loss": 0.443878,
+    "brier_score": 0.14705,
+    "expected_calibration_error": 0.005648,
+    "confusion_matrix": [
+      [
+        28829,
+        2245
+      ],
+      [
+        8567,
+        10681
+      ]
+    ],
+    "classification_report": {
+      "NotConverted": {
+        "precision": 0.7709113274146968,
+        "recall": 0.9277531054901204,
+        "f1-score": 0.842091426902293,
+        "support": 31074.0
+      },
+      "Converted": {
+        "precision": 0.8263190468822528,
+        "recall": 0.5549147963424771,
+        "f1-score": 0.6639522595884876,
+        "support": 19248.0
+      },
+      "accuracy": 0.7851436747347085,
+      "macro avg": {
+        "precision": 0.7986151871484748,
+        "recall": 0.7413339509162987,
+        "f1-score": 0.7530218432453903,
+        "support": 50322.0
+      },
+      "weighted avg": {
+        "precision": 0.7921045984355529,
+        "recall": 0.7851436747347085,
+        "f1-score": 0.7739537795024256,
+        "support": 50322.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\nNotConverted       0.77      0.93      0.84     31074\n   Converted       0.83      0.55      0.66     19248\n\n    accuracy                           0.79     50322\n   macro avg       0.80      0.74      0.75     50322\nweighted avg       0.79      0.79      0.77     50322\n",
+    "calibration_bins": {
+      "mean_predicted_prob": [
+        0.0653,
+        0.1513,
+        0.2431,
+        0.3495,
+        0.4439,
+        0.5533,
+        0.6467,
+        0.7325,
+        0.8216,
+        0.9997
+      ],
+      "fraction_of_positives": [
+        0.0635,
+        0.1517,
+        0.2516,
+        0.3665,
+        0.4587,
+        0.5535,
+        0.6377,
+        0.7246,
+        0.7812,
+        1.0
+      ]
+    }
+  },
+  "tuned_raw_test": {
+    "sample_count": 42239,
+    "positive_count": 16264,
+    "positive_rate": 0.385047,
+    "predicted_positive_rate": 0.261015,
+    "threshold": 0.5,
+    "accuracy": 0.786761,
+    "precision": 0.829116,
+    "recall": 0.562039,
+    "f1_score": 0.66994,
+    "roc_auc": 0.840266,
+    "pr_auc": 0.81888,
+    "log_loss": 0.44206,
+    "brier_score": 0.146522,
+    "expected_calibration_error": 0.004861,
+    "confusion_matrix": [
+      [
+        24091,
+        1884
+      ],
+      [
+        7123,
+        9141
+      ]
+    ],
+    "classification_report": {
+      "NotConverted": {
+        "precision": 0.7718011148843468,
+        "recall": 0.9274687199230028,
+        "f1-score": 0.8425046774729406,
+        "support": 25975.0
+      },
+      "Converted": {
+        "precision": 0.8291156462585034,
+        "recall": 0.5620388588293163,
+        "f1-score": 0.6699402689728462,
+        "support": 16264.0
+      },
+      "accuracy": 0.786761050214257,
+      "macro avg": {
+        "precision": 0.8004583805714252,
+        "recall": 0.7447537893761595,
+        "f1-score": 0.7562224732228934,
+        "support": 42239.0
+      },
+      "weighted avg": {
+        "precision": 0.7938699029302116,
+        "recall": 0.786761050214257,
+        "f1-score": 0.7760592706251096,
+        "support": 42239.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\nNotConverted       0.77      0.93      0.84     25975\n   Converted       0.83      0.56      0.67     16264\n\n    accuracy                           0.79     42239\n   macro avg       0.80      0.74      0.76     42239\nweighted avg       0.79      0.79      0.78     42239\n",
+    "calibration_bins": {
+      "mean_predicted_prob": [
+        0.0654,
+        0.151,
+        0.2431,
+        0.3495,
+        0.4448,
+        0.5524,
+        0.6488,
+        0.7328,
+        0.8271,
+        0.9997
+      ],
+      "fraction_of_positives": [
+        0.0571,
+        0.1523,
+        0.2486,
+        0.3627,
+        0.4507,
+        0.5531,
+        0.6531,
+        0.748,
+        0.7097,
+        1.0
+      ]
+    }
+  },
+  "final_test": {
+    "sample_count": 42239,
+    "positive_count": 16264,
+    "positive_rate": 0.385047,
+    "predicted_positive_rate": 0.2528,
+    "threshold": 0.5,
+    "accuracy": 0.785838,
+    "precision": 0.837985,
+    "recall": 0.550172,
+    "f1_score": 0.664242,
+    "roc_auc": 0.840099,
+    "pr_auc": 0.813288,
+    "log_loss": 0.443142,
+    "brier_score": 0.146635,
+    "expected_calibration_error": 0.004182,
+    "confusion_matrix": [
+      [
+        24245,
+        1730
+      ],
+      [
+        7316,
+        8948
+      ]
+    ],
+    "classification_report": {
+      "NotConverted": {
+        "precision": 0.7681949241152055,
+        "recall": 0.9333974975938403,
+        "f1-score": 0.8427766963292548,
+        "support": 25975.0
+      },
+      "Converted": {
+        "precision": 0.837984641318599,
+        "recall": 0.5501721593703885,
+        "f1-score": 0.6642417044020489,
+        "support": 16264.0
+      },
+      "accuracy": 0.7858377329008736,
+      "macro avg": {
+        "precision": 0.8030897827169022,
+        "recall": 0.7417848284821145,
+        "f1-score": 0.7535092003656518,
+        "support": 42239.0
+      },
+      "weighted avg": {
+        "precision": 0.7950672449702446,
+        "recall": 0.7858377329008736,
+        "f1-score": 0.7740323342775,
+        "support": 42239.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\nNotConverted       0.77      0.93      0.84     25975\n   Converted       0.84      0.55      0.66     16264\n\n    accuracy                           0.79     42239\n   macro avg       0.80      0.74      0.75     42239\nweighted avg       0.80      0.79      0.77     42239\n",
+    "calibration_bins": {
+      "mean_predicted_prob": [
+        0.0639,
+        0.1526,
+        0.2418,
+        0.335,
+        0.4488,
+        0.5666,
+        0.6387,
+        0.7461,
+        0.8672,
+        1.0
+      ],
+      "fraction_of_positives": [
+        0.0573,
+        0.1542,
+        0.2429,
+        0.3327,
+        0.4408,
+        0.5501,
+        0.6524,
+        0.7582,
+        1.0,
+        0.9995
+      ]
+    }
+  },
+  "tuning_trials": [
+    {
+      "config_name": "depth4_lr0.08_reg1",
+      "params": {
+        "max_depth": 4,
+        "learning_rate": 0.08,
+        "n_estimators": 350,
+        "min_child_weight": 10,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 1.0,
+        "scale_pos_weight": 1.0
+      },
+      "best_iteration": 239,
+      "val_roc_auc": 0.837475,
+      "val_pr_auc": 0.815173,
+      "val_log_loss": 0.443888,
+      "val_brier_score": 0.147061
+    },
+    {
+      "config_name": "depth6_lr0.06_reg2",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.06,
+        "n_estimators": 450,
+        "min_child_weight": 15,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 2.0,
+        "scale_pos_weight": 1.0
+      },
+      "best_iteration": 199,
+      "val_roc_auc": 0.837486,
+      "val_pr_auc": 0.815238,
+      "val_log_loss": 0.443905,
+      "val_brier_score": 0.147042
+    },
+    {
+      "config_name": "depth6_lr0.05_reg5_balanced",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "n_estimators": 450,
+        "min_child_weight": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 5.0,
+        "scale_pos_weight": 1.622
+      },
+      "best_iteration": 241,
+      "val_roc_auc": 0.837473,
+      "val_pr_auc": 0.815207,
+      "val_log_loss": 0.459401,
+      "val_brier_score": 0.153252
+    },
+    {
+      "config_name": "depth8_lr0.05_reg5",
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.05,
+        "n_estimators": 450,
+        "min_child_weight": 25,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "reg_lambda": 5.0,
+        "scale_pos_weight": 1.0
+      },
+      "best_iteration": 192,
+      "val_roc_auc": 0.837366,
+      "val_pr_auc": 0.81497,
+      "val_log_loss": 0.444078,
+      "val_brier_score": 0.147115
+    },
+    {
+      "config_name": "depth5_lr0.05_reg3",
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 450,
+        "min_child_weight": 15,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 3.0,
+        "scale_pos_weight": 1.0
+      },
+      "best_iteration": 334,
+      "val_roc_auc": 0.837566,
+      "val_pr_auc": 0.815182,
+      "val_log_loss": 0.443878,
+      "val_brier_score": 0.14705
+    }
+  ],
+  "selected_hyperparameters": {
+    "name": "depth5_lr0.05_reg3",
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "n_estimators": 450,
+    "min_child_weight": 15,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 3.0,
+    "scale_pos_weight": 1.0
+  }
+}

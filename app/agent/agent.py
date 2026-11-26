@@ -58,7 +58,7 @@ class SalesAgentOrchestrator:
             openai_api_key=settings.OPENROUTER_API_KEY,
             openai_api_base="https://openrouter.ai/api/v1",
             temperature=0.2,
-            max_tokens=150,
+            max_tokens=600,
         )
 
     def process_message(self, session_id: str, user_message: str) -> Dict[str, Any]:
@@ -202,6 +202,9 @@ class SalesAgentOrchestrator:
             intents = detect_user_intents(user_message)
             low_msg = user_message.lower()
             lead_id_res = lead.lead_id if 'lead' in locals() and lead else "NS-L-UNKNOWN"
+            has_3bhk = bool(re.search(r'\b3\s*bhk\b', low_msg))
+            has_2bhk = bool(re.search(r'\b2\s*bhk\b', low_msg))
+            has_4bhk = bool(re.search(r'\b4\s*bhk\b', low_msg))
 
             # 1. Opt-out intent
             if intents.get("opt_out"):
@@ -249,13 +252,22 @@ class SalesAgentOrchestrator:
                     executed_actions.append({"tool": "book_site_visit", "args": {"name": n_val, "email": e_val}, "result": res_str})
                     res_data = json.loads(res_str)
                     b_id = res_data.get("booking_id", "NS-SV-CONFIRMED")
-                    resp_text = f"Your site visit is confirmed for {v_date} at {v_time}! Assigned Agent: Garry. Token: {b_id}. Confirmation email dispatched to {e_val}."
+                    b_tok = res_data.get("booking_token", b_id)
+                    assigned_rep = res_data.get("assigned_agent", "Garry")
+                    if res_data.get("success"):
+                        resp_text = f"Your site visit is confirmed for {v_date} at {v_time}! Assigned Agent: {assigned_rep}. Token: {b_tok}. Confirmation email dispatched to {e_val}."
+                    else:
+                        resp_text = res_data.get("reason", "Could not complete booking.")
 
             # 4. Lead state updates (Config / Budget)
-            elif "3 bhk" in low_msg or "2 bhk" in low_msg or "budget" in low_msg or "crore" in low_msg or "cr" in low_msg:
+            elif has_3bhk or has_2bhk or has_4bhk or "budget" in low_msg or "crore" in low_msg or re.search(r'\b\d+(?:\.\d+)?\s*cr\b', low_msg):
                 updates = {}
-                if "3 bhk" in low_msg: updates["configuration"] = "3 BHK"
-                if "2 bhk" in low_msg: updates["configuration"] = "2 BHK"
+                if has_3bhk:
+                    updates["configuration"] = "3 BHK"
+                elif has_2bhk:
+                    updates["configuration"] = "2 BHK"
+                elif has_4bhk:
+                    updates["configuration"] = "4 BHK"
                 if "2 crore" in low_msg or "2 cr" in low_msg: updates["budget"] = "2 crore"
                 if "1.5 crore" in low_msg or "1.5 cr" in low_msg: updates["budget"] = "1.5 crore"
 
@@ -267,10 +279,12 @@ class SalesAgentOrchestrator:
                 kb_res = search_knowledge_base.invoke({"query": user_message})
                 executed_actions.append({"tool": "search_knowledge_base", "args": {"query": user_message}, "result": kb_res})
 
-                if "3 bhk" in low_msg:
-                    resp_text = "3 BHK ka starting price ₹1.75 crore onwards hai. Details and budget parameters have been updated."
-                elif "2 bhk" in low_msg:
-                    resp_text = "2 BHK ka starting price ₹1.35 crore onwards hai."
+                if has_3bhk:
+                    resp_text = "3 BHK residences at Northstar One (Sector 79, Gurugram) start at **₹1.75 crore onwards**. I have updated your preferred configuration. Would you like floor plan details or to schedule a site visit?"
+                elif has_2bhk:
+                    resp_text = "2 BHK residences at Northstar One (Sector 79, Gurugram) start at **₹1.35 crore onwards**. I have updated your preferred configuration. Would you like floor plan details or to schedule a site visit?"
+                elif has_4bhk:
+                    resp_text = "I have noted your interest in a **4 BHK** configuration at Northstar One (Sector 79, Gurugram). Our sales team can share exact availability and pricing—would you like to book a site visit or request a callback?"
                 else:
                     resp_text = "I have recorded your requirements. Northstar One offers luxury 2 BHK & 3 BHK apartments in Sector 79, Gurugram."
 

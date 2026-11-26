@@ -8,6 +8,11 @@ from app.api.chat import router as chat_router
 from app.api.booking import router as booking_router
 from app.api.leads import router as leads_router
 from app.api.analytics import router as analytics_router
+from app.api.auth import router as auth_router
+from app.api.admin import router as admin_router
+from app.api.voice import router as voice_router
+from app.api.lead_prediction import router as lead_prediction_router
+from app.api.outcomes import router as outcomes_router
 
 
 @asynccontextmanager
@@ -47,6 +52,11 @@ app.include_router(chat_router)
 app.include_router(booking_router)
 app.include_router(leads_router)
 app.include_router(analytics_router)
+app.include_router(auth_router)
+app.include_router(admin_router)
+app.include_router(lead_prediction_router)
+app.include_router(outcomes_router)
+app.include_router(voice_router)
 
 # Mount Static Frontend
 frontend_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")

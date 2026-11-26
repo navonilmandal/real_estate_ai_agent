@@ -1,0 +1,76 @@
+{
+  "exclude_test_sessions": true,
+  "total_leads": 10,
+  "unique_leads": 10,
+  "duplicate_leads": 0,
+  "interactive_leads": 10,
+  "test_or_eval_leads": 0,
+  "total_interaction_events": 0,
+  "duplicate_interaction_events": 0,
+  "total_bookings": 9,
+  "confirmed_bookings": 9,
+  "cancelled_bookings": 0,
+  "positive_outcomes": 0,
+  "negative_outcomes": 0,
+  "unlabelled_outcomes": 10,
+  "labelled_total": 0,
+  "conversion_rate": null,
+  "site_visit_completed_positives": 0,
+  "invalid_timestamps": 0,
+  "missing_profile_fields": {
+    "configuration": {
+      "null_count": 4,
+      "null_pct": 40.0
+    },
+    "budget": {
+      "null_count": 6,
+      "null_pct": 60.0
+    },
+    "interest_level": {
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    "purchase_intent": {
+      "null_count": 0,
+      "null_pct": 0.0
+    }
+  },
+  "monthly_distribution": [
+    {
+      "month": "2026-08",
+      "leads": 3,
+      "positive": 0,
+      "negative": 0,
+      "unlabelled": 3
+    },
+    {
+      "month": "2026-11",
+      "leads": 7,
+      "positive": 0,
+      "negative": 0,
+      "unlabelled": 7
+    }
+  ],
+  "lead_source_distribution": {
+    "Website Assistant": 10
+  },
+  "readiness_tiers": {
+    "data_collection_ready": true,
+    "research_baseline_ready": false,
+    "model_validation_ready": false,
+    "production_deployment_ready": false
+  },
+  "thresholds": {
+    "research_total": 40,
+    "research_per_class": 10,
+    "validation_total": 200,
+    "validation_per_class": 30,
+    "production_total": 500,
+    "production_per_class": 75
+  },
+  "recommendations": [
+    "Collect at least 40 labelled real-estate leads (>= 10 verified sales and >= 10 closed-lost) before attempting a research baseline.",
+    "Collect at least 200 chronologically separated labelled leads (>= 30 per class) for reliable validation & model comparison.",
+    "Production deployment requires >= 500 genuine (non-test) matured real-estate outcomes."
+  ]
+}
